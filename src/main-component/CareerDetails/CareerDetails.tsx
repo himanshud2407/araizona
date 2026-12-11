@@ -35,6 +35,49 @@ const arrowIcon = (
 );
 
 const CareerDetails: React.FC<CareerDetailsProps> = ({ job = jobs[0] }) => {
+  if (!job) {
+    return (
+      <Fragment>
+        <div className="about-page inner-page">
+          <div className="body_wrap o-clip">
+            <Header />
+            <main>
+              <PageTitle pageTitle="Careers" pagesub="Career details" />
+              <section className="career-details pt-100 pb-120">
+                <div className="container text-center">
+                  <h2 className="mb-4" style={{ color: "#fff" }}>
+                    No Open Positions Right Now
+                  </h2>
+                  <p
+                    style={{
+                      color: "var(--color-gray, #b2b3b7)",
+                      maxWidth: "520px",
+                      margin: "0 auto 30px",
+                    }}
+                  >
+                    We don&apos;t have any active job openings at the moment. Please check back later or send your resume to{" "}
+                    <a href="mailto:contact@araizona.com" style={{ color: "var(--color-primary, #FF3D3D)" }}>
+                      contact@araizona.com
+                    </a>
+                    .
+                  </p>
+                  <Link href="/career" className="thm-btn agency-btn">
+                    <span className="text">Back to Careers</span>
+                    <span className="arrow">
+                      <span className="arrow-icon">{arrowIcon}</span>
+                    </span>
+                  </Link>
+                </div>
+              </section>
+            </main>
+            <Footer />
+            <Scrollbar />
+          </div>
+        </div>
+      </Fragment>
+    );
+  }
+
   const mailtoUrl = `mailto:contact@araizona.com?subject=${encodeURIComponent(
     job.title
   )} Application&body=${encodeURIComponent(

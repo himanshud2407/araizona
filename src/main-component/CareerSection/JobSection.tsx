@@ -91,76 +91,93 @@ const JobSection: React.FC = () => {
           </h2>
         </div>
 
-        {/* FILTER BUTTONS */}
-        <div className="text-center">
-          <div className="career-menu ul_li">
-            {filters.map((btn, i) => (
-              <button
-                key={i}
-                className={activeFilter === btn.value ? "active" : ""}
-                onClick={() => setActiveFilter(btn.value)}
-              >
-                {btn.label}
-              </button>
-            ))}
+        {jobs.length === 0 ? (
+          <div className="text-center mt-40" style={{ padding: "40px 20px" }}>
+            <h3 style={{ color: "#fff", marginBottom: "12px" }}>
+              No Open Positions Right Now
+            </h3>
+            <p style={{ color: "var(--color-gray, #b2b3b7)", maxWidth: "520px", margin: "0 auto" }}>
+              We don&apos;t have any active job openings at the moment. Please check back later or send your resume to{" "}
+              <a href="mailto:contact@araizona.com" style={{ color: "var(--color-primary, #FF3D3D)" }}>
+                contact@araizona.com
+              </a>
+              .
+            </p>
           </div>
-        </div>
-
-        {/* JOB GRID */}
-        <div className="career-nav-wrapper grid mt-40">
-          {jobs.map((job, i) => (
-            <div
-              key={job.id}
-              ref={(el) => {
-                itemsRef.current[i] = el;
-              }}
-              className="xb-career-item grid-item xb-border"
-              data-category={job.category.join(" ")}
-              style={{ opacity: 1 }}
-            >
-              <div className="xb-item--content">
-                <span
-                  style={{
-                    display: "inline-block",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "var(--color-primary, #FF3D3D)",
-                    marginBottom: "6px",
-                  }}
-                >
-                  {job.department}
-                </span>
-                <h2 className="xb-item--title">
-                  <Link href={`/career/${job.slug}`}>{job.title}</Link>
-                </h2>
-
-                <ul className="xb-item--holder ul_li list-unstyled">
-                  <li>
-                    <img src={(locIcon as any).src || (locIcon as any)} alt="location" /> {job.location}
-                  </li>
-                  <li>
-                    <img src={(clockIcon as any).src || (clockIcon as any)} alt="clock" /> {job.type}
-                  </li>
-                  <li style={{ color: "#fff", opacity: 0.85 }}>
-                    Exp: {job.experience}
-                  </li>
-                </ul>
-              </div>
-
-              {/* BUTTON */}
-              <div className="team-btn">
-                <Link className="thm-btn agency-btn" href={`/career/${job.slug}`}>
-                  <span className="text">view job</span>
-                  <span className="arrow">
-                    <span className="arrow-icon">{arrowIcon}</span>
-                  </span>
-                </Link>
+        ) : (
+          <>
+            {/* FILTER BUTTONS */}
+            <div className="text-center">
+              <div className="career-menu ul_li">
+                {filters.map((btn, i) => (
+                  <button
+                    key={i}
+                    className={activeFilter === btn.value ? "active" : ""}
+                    onClick={() => setActiveFilter(btn.value)}
+                  >
+                    {btn.label}
+                  </button>
+                ))}
               </div>
             </div>
-          ))}
-        </div>
+
+            {/* JOB GRID */}
+            <div className="career-nav-wrapper grid mt-40">
+              {jobs.map((job, i) => (
+                <div
+                  key={job.id}
+                  ref={(el) => {
+                    itemsRef.current[i] = el;
+                  }}
+                  className="xb-career-item grid-item xb-border"
+                  data-category={job.category.join(" ")}
+                  style={{ opacity: 1 }}
+                >
+                  <div className="xb-item--content">
+                    <span
+                      style={{
+                        display: "inline-block",
+                        fontSize: "12px",
+                        fontWeight: 600,
+                        letterSpacing: "0.08em",
+                        textTransform: "uppercase",
+                        color: "var(--color-primary, #FF3D3D)",
+                        marginBottom: "6px",
+                      }}
+                    >
+                      {job.department}
+                    </span>
+                    <h2 className="xb-item--title">
+                      <Link href={`/career/${job.slug}`}>{job.title}</Link>
+                    </h2>
+
+                    <ul className="xb-item--holder ul_li list-unstyled">
+                      <li>
+                        <img src={(locIcon as any).src || (locIcon as any)} alt="location" /> {job.location}
+                      </li>
+                      <li>
+                        <img src={(clockIcon as any).src || (clockIcon as any)} alt="clock" /> {job.type}
+                      </li>
+                      <li style={{ color: "#fff", opacity: 0.85 }}>
+                        Exp: {job.experience}
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* BUTTON */}
+                  <div className="team-btn">
+                    <Link className="thm-btn agency-btn" href={`/career/${job.slug}`}>
+                      <span className="text">view job</span>
+                      <span className="arrow">
+                        <span className="arrow-icon">{arrowIcon}</span>
+                      </span>
+                    </Link>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );
